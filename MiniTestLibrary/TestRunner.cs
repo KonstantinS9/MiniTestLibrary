@@ -1,10 +1,5 @@
 ﻿using MiniTestLibrary.Attributes;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MiniTestLibrary
 {
@@ -13,9 +8,9 @@ namespace MiniTestLibrary
         public void GetMethodsWithTestAttribute(Type type)
         {
             MethodInfo[] methods = type
-                .GetMethods(BindingFlags.Public | BindingFlags.Instance);
+                .GetMethods((BindingFlags)60);
 
-            foreach (var method in methods)
+            foreach (MethodInfo method in methods)
             {
                 TestAttribute testAttribute = method.GetCustomAttribute<TestAttribute>();
 
@@ -32,8 +27,47 @@ namespace MiniTestLibrary
                 .Where(t => t.IsClass)
                 .ToArray();
 
-            foreach (var type in types)
+            foreach (Type type in types)
                 Console.WriteLine(type.Name);
+        }
+
+        public void FindTestClasses(Assembly assembly)
+        {
+            Type[] types = assembly
+                .GetTypes()
+                .Where(t => t.IsClass)
+                .ToArray();
+
+            foreach (Type type in types)
+            {
+                bool hasTests = type
+                    .GetMethods(BindingFlags.Public | BindingFlags.Instance)
+                    .Any(method =>
+                        method.IsDefined(typeof(TestAttribute), inherit: true));
+
+                if (hasTests)
+                    Console.WriteLine(type.Name);
+            }
+        }
+
+        public void RunTestForOneClass(Type type)
+        {
+            int discoveredTests = 0;
+            int executedTests = 0;
+            var instance = Activator.CreateInstance(type);
+
+            MethodInfo[] methods = type
+                .GetMethods(BindingFlags.Public | BindingFlags.Instance);
+
+            foreach (MethodInfo method in methods)
+            {
+                if (method.IsDefined(typeof(TestAttribute), inherit: true))
+                {
+                    discoveredTests++;
+                    method.Invoke(instance, null);
+                    executedTests++;
+                }
+            }
         }
     }
 }
