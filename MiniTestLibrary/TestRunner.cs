@@ -86,5 +86,23 @@ namespace MiniTestLibrary
                 $"Executed: {executedTests}, " +
                 $"Failed: {failedTests}");
         }
+
+        public void RunAllTests(Assembly assembly)
+        {
+            Type[] types = assembly
+                .GetTypes()
+                .Where(t => t.IsClass)
+                .ToArray();
+
+            foreach (Type type in types)
+            {
+                bool hasTests = type
+                    .GetMethods(BindingFlags.Public | BindingFlags.Instance)
+                    .Any(m => m.IsDefined(typeof(TestAttribute), inherit: true));
+
+                if (hasTests)
+                    RunTestForOneClass(type);
+            }
+        } 
     }
 }
