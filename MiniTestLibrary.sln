@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34525.116
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniTestLibrary", "MiniTestLibrary\MiniTestLibrary.csproj", "{AC6300DF-3B03-4BF9-A9F3-1E3937412DE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniTestLibrary.Demo", "MiniTestLibrary.Demo\MiniTestLibrary.Demo.csproj", "{26260EEC-3881-4AA8-B3A5-FA96C43B19B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AC6300DF-3B03-4BF9-A9F3-1E3937412DE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AC6300DF-3B03-4BF9-A9F3-1E3937412DE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AC6300DF-3B03-4BF9-A9F3-1E3937412DE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AC6300DF-3B03-4BF9-A9F3-1E3937412DE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26260EEC-3881-4AA8-B3A5-FA96C43B19B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26260EEC-3881-4AA8-B3A5-FA96C43B19B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26260EEC-3881-4AA8-B3A5-FA96C43B19B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26260EEC-3881-4AA8-B3A5-FA96C43B19B5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {62342964-543C-4507-B21D-62D75D128EF8}
+	EndGlobalSection
+EndGlobal
