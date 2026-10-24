@@ -19,4 +19,16 @@ public class TestRunner
                 Console.WriteLine(method.Name);
         }
     }
+
+    public void PrintCurrentTypeInTheApp()
+    {
+        Type[] types = Assembly
+            .GetExecutingAssembly()
+            .GetTypes()
+            .Where(t => t.IsClass)
+            .ToArray();
+
+        foreach (var type in types)
+            Console.WriteLine(type.Name);
+    }
 }
