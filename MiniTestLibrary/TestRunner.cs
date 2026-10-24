@@ -54,6 +54,7 @@ namespace MiniTestLibrary
         {
             int discoveredTests = 0;
             int executedTests = 0;
+            int failedTests = 0;
             var instance = Activator.CreateInstance(type);
 
             MethodInfo[] methods = type
@@ -64,10 +65,26 @@ namespace MiniTestLibrary
                 if (method.IsDefined(typeof(TestAttribute), inherit: true))
                 {
                     discoveredTests++;
-                    method.Invoke(instance, null);
-                    executedTests++;
+
+                    try
+                    {
+                        method.Invoke(instance, null!);
+                        executedTests++;
+                        Console.WriteLine($"PASSED: {method.Name}");
+                    }
+                    catch (Exception e)
+                    {
+                        failedTests++;
+                        Console.WriteLine($"FAILED: {method.Name} - {e.Message}");
+                    }
                 }
             }
+
+            Console
+                .WriteLine
+                ($"Discovered: {discoveredTests}, " +
+                $"Executed: {executedTests}, " +
+                $"Failed: {failedTests}");
         }
     }
 }
