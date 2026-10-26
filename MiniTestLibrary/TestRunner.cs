@@ -7,7 +7,6 @@ namespace MiniTestLibrary
     {
         private TestResult _testResult = new TestResult();
 
-
         public void GetMethodsWithTestAttribute(Type type)
         {
             MethodInfo[] methods = type
