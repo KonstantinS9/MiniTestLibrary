@@ -8,7 +8,6 @@ namespace MiniTestLibrary.Demo.Tests
         [Test]
         public void Uppercase_ShouldWork()
         {
-            Console.WriteLine("This is a test for Uppercase!");
         }
     }
 }

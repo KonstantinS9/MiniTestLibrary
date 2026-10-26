@@ -5,6 +5,13 @@ namespace MiniTestLibrary
 {
     public class TestRunner
     {
+        private readonly TestResult _testResult;
+
+        public TestRunner()
+        {
+            this._testResult = new TestResult();
+        }
+
         public void GetMethodsWithTestAttribute(Type type)
         {
             MethodInfo[] methods = type
@@ -52,9 +59,6 @@ namespace MiniTestLibrary
 
         public void RunTestForOneClass(Type type)
         {
-            int discoveredTests = 0;
-            int executedTests = 0;
-            int failedTests = 0;
             var instance = Activator.CreateInstance(type);
 
             MethodInfo[] methods = type
@@ -64,27 +68,21 @@ namespace MiniTestLibrary
             {
                 if (method.IsDefined(typeof(TestAttribute), inherit: true))
                 {
-                    discoveredTests++;
+                    this._testResult.DiscoveredTests++;
 
                     try
                     {
                         method.Invoke(instance, null!);
-                        executedTests++;
+                        this._testResult.PassedTests++;
                         Console.WriteLine($"PASSED: {method.Name}");
                     }
                     catch (Exception e)
                     {
-                        failedTests++;
+                        this._testResult.FailedTests++;
                         Console.WriteLine($"FAILED: {method.Name} - {e.Message}");
                     }
                 }
             }
-
-            Console
-                .WriteLine
-                ($"Discovered: {discoveredTests}, " +
-                $"Executed: {executedTests}, " +
-                $"Failed: {failedTests}");
         }
 
         public void RunAllTests(Assembly assembly)
@@ -103,6 +101,9 @@ namespace MiniTestLibrary
                 if (hasTests)
                     RunTestForOneClass(type);
             }
+            Console.WriteLine($"Discovered tests: {this._testResult.DiscoveredTests}");
+            Console.WriteLine($"Passed tests: {this._testResult.PassedTests}");
+            Console.WriteLine($"Failed tests: {this._testResult.FailedTests}");
         } 
     }
 }
