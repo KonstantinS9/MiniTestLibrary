@@ -70,16 +70,23 @@ namespace MiniTestLibrary
                 {
                     this._testResult.DiscoveredTests++;
 
+                    TestCaseResult result = null!;
                     try
                     {
                         method.Invoke(instance, null!);
                         this._testResult.PassedTests++;
-                        Console.WriteLine($"PASSED: {method.Name}");
+                        result = 
+                            new TestCaseResult(type.Name, method.Name, true, null);
                     }
                     catch (Exception e)
                     {
                         this._testResult.FailedTests++;
-                        Console.WriteLine($"FAILED: {method.Name} - {e.Message}");
+                        result = 
+                            new TestCaseResult(type.Name, method.Name, false, e.Message);
+                    }
+                    finally
+                    {
+                        this._testResult.TestCaseResults.Add(result);
                     }
                 }
             }
@@ -101,9 +108,23 @@ namespace MiniTestLibrary
                 if (hasTests)
                     RunTestForOneClass(type);
             }
+
+            PrintInfoAboutTests();
+        } 
+
+        private void PrintInfoAboutTests()
+        {
+            foreach (TestCaseResult result in this._testResult.TestCaseResults)
+            {
+                if (result.Passed)
+                    Console.WriteLine($"{result.ClassName}.{result.MethodName} PASSED");
+                else
+                    Console.WriteLine($"{result.ClassName}.{result.MethodName} FAILED");
+            }
+
             Console.WriteLine($"Discovered tests: {this._testResult.DiscoveredTests}");
             Console.WriteLine($"Passed tests: {this._testResult.PassedTests}");
             Console.WriteLine($"Failed tests: {this._testResult.FailedTests}");
-        } 
+        }
     }
 }
