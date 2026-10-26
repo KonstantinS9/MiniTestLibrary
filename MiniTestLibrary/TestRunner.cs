@@ -5,12 +5,8 @@ namespace MiniTestLibrary
 {
     public class TestRunner
     {
-        private readonly TestResult _testResult;
+        private TestResult _testResult = new TestResult();
 
-        public TestRunner()
-        {
-            this._testResult = new TestResult();
-        }
 
         public void GetMethodsWithTestAttribute(Type type)
         {
@@ -94,6 +90,8 @@ namespace MiniTestLibrary
 
         public void RunAllTests(Assembly assembly)
         {
+            this._testResult = new TestResult();
+
             Type[] types = assembly
                 .GetTypes()
                 .Where(t => t.IsClass)

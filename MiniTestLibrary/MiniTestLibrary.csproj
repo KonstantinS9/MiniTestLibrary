@@ -7,4 +7,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\MiniTestLibrary_GCommon\MiniTestLibrary_GCommon.csproj" />
+  </ItemGroup>
+
 </Project>
