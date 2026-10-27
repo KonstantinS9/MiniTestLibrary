@@ -14,4 +14,14 @@ Assert.IsTrue(true);               //true
 
 Assert.Throws<InvalidOperationException>(() => throw new InvalidOperationException()); // true
 Assert.Throws<ArgumentException>(() => throw new ArgumentNullException());//true
-Assert.Throws<ArgumentNullException>(() => throw new ArgumentException());//false
+
+Assert.All<int>(new int[] { 2, 4, 6, 8 }, x => Assert.IsTrue(x % 2 == 0));
+
+Assert.Collection(
+    new[] { 2, 5, 8 },
+    new Action<int>[]
+    {
+        x => Assert.IsTrue(x > 0),
+        x => Assert.IsTrue(x > 0),
+        x => Assert.IsTrue(x > 0)
+    });
