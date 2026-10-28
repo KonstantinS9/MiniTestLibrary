@@ -89,6 +89,30 @@ public static class Assert
         }
     }
 
+    public static void Single<T>(IEnumerable<T> collection)
+    {
+        IsCollectionNull(collection);
+
+        int count = 0;
+
+        foreach (T element in collection)
+        {
+            count++;
+
+            if (count > 1)
+            {
+                throw new AssertionException(
+                    "The collection was expected to contain one element but it did not.");
+            }
+        }
+
+        if (count == 0)
+        {
+            throw new AssertionException(
+                "The collection was expected not to be empty but it was.");
+        }
+    }
+
     public static void Empty<T>(IEnumerable<T> collection)
     {
         IsCollectionNull(collection);
