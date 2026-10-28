@@ -1,5 +1,6 @@
 ﻿
 using MiniTestLibrary;
+using MiniTestLibrary.Demo;
 using System.Reflection;
 
 Assembly assembly = Assembly.GetExecutingAssembly();//working
@@ -25,3 +26,5 @@ Assert.Collection(
         x => Assert.IsTrue(x > 0),
         x => Assert.IsTrue(x > 0)
     });
+
+AssertCollectionTests assertCollectionTests = new AssertCollectionTests();
