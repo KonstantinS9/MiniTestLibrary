@@ -36,26 +36,25 @@ public static class Assert
             throw new AssertionException("Value was expected to be not null!");
     }
 
-    public static void Throws<TException>(Action action) 
-        where TException : Exception
+    public static TException Throws<TException>(Action action)
+    where TException : Exception
     {
         try
         {
             action();
         }
-        catch (TException)
+        catch (TException ex)
         {
-            return;
+            return ex;
         }
-
         catch (Exception ex)
         {
-            throw new 
-                AssertionException($"Expected {typeof(TException).Name}, but got {ex.GetType().Name}.");
+            throw new AssertionException(
+                $"Expected {typeof(TException).Name}, but got {ex.GetType().Name}.");
         }
 
-        throw new 
-            AssertionException($"Expected {typeof(TException).Name}, but no exception was thrown.");
+        throw new AssertionException(
+            $"Expected exception of type {typeof(TException).Name}, but no exception was thrown.");
     }
 
     public static void Contains<T>(IEnumerable<T> collection, T expected)
